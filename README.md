@@ -1,6 +1,6 @@
 # SMD CyberChallenge 2026: Team Uno
 
-This repository contains the solutions written by **Team Uno** for the challenges we solved during the **SMD CyberChallenge 2026**.
+This repository lists all the challenges of the **SMD CyberChallenge 2026**, together with the solutions written by **Team Uno** for the ones we solved.
 
 ## About the competition
 
@@ -16,9 +16,22 @@ The challenge infrastructure was hosted under `*.smdcyberchallenge.cybersecnatla
 
 Each solved challenge has its own folder containing the original challenge files and our solution script + brief explanation.
 
-| Challenge | Folder |
-|-----------|--------|
-| Provably Unfair | [`provably_unfair/`](provably_unfair/) |
+We solved **2 out of 12** challenges during the competition.
+
+| Challenge | Category | Folder | Status |
+|-----------|----------|--------|--------|
+| Provably Unfair | crypto | [`provably_unfair/`](provably_unfair/) | ✅ Solved |
+| Galois-CBC | crypto | - | ❌ Not solved |
+| Meda | pwn | - | ❌ Not solved |
+| Medisplay | pwn | - | ❌ Not solved |
+| License to Stream | rev | - | ❌ Not solved |
+| Stolen Credentials | rev | - | ❌ Not solved |
+| Mixed Zone | web | - | ❌ Not solved |
+| Tic Tac Toe | web | - | ❌ Not solved |
+| Artificial Majority | misc, web3 | - | ❌ Not solved |
+| Operation Glass Echo | misc | - | ✅ Solved |
+| Whispers | misc, forensics | - | ❌ Not solved |
+| Shredded Memory | misc | - | ❌ Not solved |
 
 ## Running the solutions
 
