@@ -9,13 +9,24 @@ from pwn import context, log, remote
 HOST = "provablyunfair.challs.smdcyberchallenge.cybersecnatlab.it"
 PORT = 21337
 
-context.log_level = "debug"
+# Constants from the challenge source (provably_unfair.py)
+RNG_INCREMENT = 7  # x grows by this much at every draw
+MODULUS_STEP = 2   # n grows by this much at every draw
+SEED_BYTES = 128   # length of the server seed
+WHEEL_SIZE = 37    # numbers 0-36
+
+context.log_level = "info"
 
 
-def from_triple(p1, p2, p3, i=1):
-    """Try to recover the RNG state from three server seeds."""
-    S = 7 * i
-    s = i
+def recover_state(p1, p2, p3, step=1):
+    """Recover the RNG state (x, n) from three server seeds `step` draws apart.
+
+    Returns the state right after p3 was produced, or None if not found.
+    S and s describe how far the state moves between two of the seeds:
+    x grows by S, n grows by 2 * s.
+    """
+    S = RNG_INCREMENT * step
+    s = step
     bound = 15 * s + 3
 
     for d1 in range(-3 * s - 2, bound):
@@ -57,32 +68,31 @@ def from_triple(p1, p2, p3, i=1):
     return None
 
 
-def rec_status(past_seeds):
-    """Try to recover the RNG state from the last three seeds."""
-    m = len(past_seeds)
-    for i in range(1, (m - 1) // 2 + 1):
-        res = from_triple(past_seeds[-3], past_seeds[-2], past_seeds[-1], i)
-        if res is not None:
-            return res
-    return None
-
-
-def prediction(state):
+def predict_next(state):
     """Advance the RNG state and return (new_state, next drawn number)."""
     x, n = state
-    x = (x + 7) % n
-    n += 2
+    x = (x + RNG_INCREMENT) % n
+    n += MODULUS_STEP
     val = pow(x, 2, n)
-    seed = val.to_bytes(128, "big")
-    final = sha256(b""+seed).digest()
-    num = (int.from_bytes(final, "big") // 37) % 37
-    return (x, n), num
+    seed = val.to_bytes(SEED_BYTES, "big")
+    final = sha256(b"" + seed).digest()
+    number = (int.from_bytes(final, "big") // WHEEL_SIZE) % WHEEL_SIZE
+    return (x, n), number
+
+
+def choose_bet(state, credits):
+    """Return (new_state, guess, bet) for the next round."""
+    if state is None:
+        # State not recovered yet: bet the minimum.
+        return None, 0, 1
+    state, guess = predict_next(state)
+    return state, guess, credits
 
 
 def main():
     io = remote(HOST, PORT)
     past_seeds = []
-    status = None
+    state = None
 
     while True:
         line = io.recvline().decode()
@@ -94,11 +104,7 @@ def main():
 
         if "Crediti disponibili:" in line:
             credits = int(line.split(":")[1].strip())
-            if status is None:
-                guess, bet = 0, 1
-            else:
-                status, guess = prediction(status)
-                bet = credits
+            state, guess, bet = choose_bet(state, credits)
 
             io.sendlineafter(b"Numero (0-36): ", str(guess).encode())
             io.sendlineafter(b"Crediti da puntare: ", str(bet).encode())
@@ -107,9 +113,9 @@ def main():
             seed_hex = io.recvline().strip().decode()
             past_seeds.append(int(seed_hex, 16))
 
-            if status is None and len(past_seeds) >= 3:
-                status = rec_status(past_seeds)
-                if status is not None:
+            if state is None and len(past_seeds) >= 3:
+                state = recover_state(*past_seeds[-3:])
+                if state is not None:
                     log.info(f"Stato recuperato")
 
 
