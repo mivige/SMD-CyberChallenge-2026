@@ -14,11 +14,11 @@ The challenge infrastructure was hosted under `*.smdcyberchallenge.cybersecnatla
 
 ## Repository structure
 
-Each solved challenge has its own folder containing the original challenge files and our solution script.
+Each solved challenge has its own folder containing the original challenge files and our solution script + brief explanation.
 
-| Challenge | Folder | Files |
-|-----------|--------|-------|
-| Provably Unfair | [`provably_unfair/`](provably_unfair/) | `provably_unfair.py` (challenge source), `solution.py` (our solve script) |
+| Challenge | Folder |
+|-----------|--------|
+| Provably Unfair | [`provably_unfair/`](provably_unfair/) |
 
 ## Running the solutions
 
