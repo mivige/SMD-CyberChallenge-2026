@@ -47,3 +47,36 @@ Note that the remote challenge servers may no longer be online now that the comp
 ## Team
 
 **Team Uno**
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/mivige">
+        <img src="https://github.com/mivige.png" width="100" alt="mivige"/><br/>
+        <sub><b>Michele Vincenzo Gentile</b></sub>
+      </a><br/>
+      <sub>@mivige</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/greco2109968-gif">
+        <img src="https://github.com/greco2109968-gif.png" width="100" alt="greco2109968-gif"/><br/>
+        <sub><b>Matteo Greco</b></sub>
+      </a><br/>
+      <sub>@greco2109968-gif</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/LM-official">
+        <img src="https://github.com/LM-official.png" width="100" alt="LM-official"/><br/>
+        <sub><b>Lorenzo Mercuri</b></sub>
+      </a><br/>
+      <sub>@LM-official</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/MaxTheOne05">
+        <img src="https://github.com/MaxTheOne05.png" width="100" alt="MaxTheOne05"/><br/>
+        <sub><b>Massimo Michele Morgantini</b></sub>
+      </a><br/>
+      <sub>@MaxTheOne05</sub>
+    </td>
+  </tr>
+</table>
