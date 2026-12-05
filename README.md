@@ -29,20 +29,33 @@ We solved **2 out of 12** challenges during the competition.
 | Mixed Zone | web | - | ❌ Not solved |
 | Tic Tac Toe | web | - | ❌ Not solved |
 | Artificial Majority | misc, web3 | - | ❌ Not solved |
-| Operation Glass Echo | misc | - | ✅ Solved |
+| Operation Glass Echo | misc | [`operation_glass_echo/`](operation_glass_echo/) | ✅ Solved |
 | Whispers | misc, forensics | - | ❌ Not solved |
 | Shredded Memory | misc | - | ❌ Not solved |
 
 ## Running the solutions
 
-The solve scripts are written in Python 3 and mostly rely on [pwntools](https://github.com/Gallopsled/pwntools):
+Run these commands from the repository root.
+
+### Provably Unfair
 
 ```sh
-pip install pwntools
-python3 <challenge>/solution.py
+python3 -m pip install pwntools
+python3 provably_unfair/solution.py
 ```
 
-Note that the remote challenge servers may no longer be online now that the competition is over.
+The remote challenge server may be offline now that the competition has ended.
+
+### Operation Glass Echo
+
+Use Python 3.12 or later. The solver runs locally on the included evidence images.
+
+```sh
+python3 -m pip install -r operation_glass_echo/requirements.txt
+python3 operation_glass_echo/solution.py
+```
+
+Press Enter at the threshold prompt to use `0`.
 
 ## Team
 
