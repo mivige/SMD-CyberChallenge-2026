@@ -33,30 +33,6 @@ We solved **2 out of 12** challenges during the competition.
 | Whispers | misc, forensics | - | ❌ Not solved |
 | Shredded Memory | misc | - | ❌ Not solved |
 
-## Running the solutions
-
-Run these commands from the repository root.
-
-### Provably Unfair
-
-```sh
-python3 -m pip install pwntools
-python3 provably_unfair/solution.py
-```
-
-The remote challenge server may be offline now that the competition has ended.
-
-### Operation Glass Echo
-
-Use Python 3.12 or later. The solver runs locally on the included evidence images.
-
-```sh
-python3 -m pip install -r operation_glass_echo/requirements.txt
-python3 operation_glass_echo/solution.py
-```
-
-Press Enter at the threshold prompt to use `0`.
-
 ## Team
 
 **Team Uno**
